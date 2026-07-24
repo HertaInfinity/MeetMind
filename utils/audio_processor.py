@@ -16,21 +16,20 @@ def download_youtube_audio(url: str) -> str:
     ]
 
     # Render Secret File path
-    cookie_path = "/opt/render/project/src/youtube_cookies.txt"
+    cookie_path = "youtube_cookies.txt"
 
     print("COOKIE EXISTS:", os.path.exists(cookie_path))
-
     ydl_opts = {
         "format": "bestaudio/best",
         "outtmpl": output_path,
-        "cookiefile": cookie_path,
+        **({"cookiefile": cookie_path} if os.path.exists(cookie_path) else {}),
 
         "quiet": True,
         "noplaylist": True,
 
         "extractor_args": {
             "youtube": {
-                "player_client": ["android"]
+                "player_client": ["android", "web"]
             }
         },
 
