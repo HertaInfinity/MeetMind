@@ -2,7 +2,7 @@ setuptools==70.0.0
 wheel
 
 # ---------------- Audio / Video ----------------
-yt-dlp==2024.4.9
+yt-dlp>=2025.01.01
 pydub==0.25.1
 ffmpeg-python==0.2.0
 
