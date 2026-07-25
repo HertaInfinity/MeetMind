@@ -29,12 +29,31 @@ def load_model():
 
 
 def transcribe_chunk_whisper(chunk_path: str) -> str:
+    model = load_model()
 
-    model = load_model()  
+    # Check if file exists
+    if not os.path.exists(chunk_path):
+        raise FileNotFoundError(f"Audio file not found: {chunk_path}")
 
-    result = model.transcribe(chunk_path, task="transcribe")  
-    return result["text"]  
+    # Check if file is empty
+    if os.path.getsize(chunk_path) == 0:
+        print(f"Skipping empty file: {chunk_path}")
+        return ""
 
+    # Check audio duration
+    audio = AudioSegment.from_wav(chunk_path)
+
+    if len(audio) < 1000:  # less than 1 second
+        print(f"Skipping very short audio: {chunk_path}")
+        return ""
+
+    result = model.transcribe(
+        chunk_path,
+        task="transcribe",
+        fp16=False
+    )
+
+    return result.get("text", "").strip()
 
 def _send_to_sarvam(piece_path: str) -> str:
     """Send one ≤30s WAV file to Sarvam and return the English transcript."""
