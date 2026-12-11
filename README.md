@@ -1,4 +1,4 @@
-# 🎬 AI Video Assistant
+# 🎬 MeetMind
 
 An AI-powered meeting/video intelligence tool that takes a **YouTube URL or a local audio/video file**, transcribes it, summarises it, extracts action items and key decisions, and lets you **chat with the transcript** using a Retrieval-Augmented Generation (RAG) pipeline — all wrapped in a Streamlit UI (with a CLI alternative).
 
